@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: tgu-video-downloader
+    runtime: docker
+    plan: free
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://tgu-confessions.pages.dev
+      - key: RATE_LIMIT_PER_MIN
+        value: "6"
+      - key: MAX_FILE_MB
+        value: "500"
