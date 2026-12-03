@@ -49,7 +49,8 @@ def check_pro(url, ve):
     hit = ve_cache.get(ve)
     if hit and time.time() - hit < 300: return
     try:
-        with urllib.request.urlopen(VERIFY_URL + urllib.parse.quote(ve), timeout=10) as r:
+        rq = urllib.request.Request(VERIFY_URL + urllib.parse.quote(ve), headers={"User-Agent": "Mozilla/5.0 (TGU-Video-Server)", "Accept": "application/json"})
+        with urllib.request.urlopen(rq, timeout=10) as r:
             ok = json.load(r).get("pro")
     except Exception:
         raise HTTPException(503, "Không xác minh được gói Pro, thử lại sau.")
