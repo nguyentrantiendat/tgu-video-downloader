@@ -28,7 +28,9 @@ def limit(req: Request):
     q.append(now)
 
 def base_opts():
-    o = {"quiet": True, "noplaylist": True, "max_filesize": MAX_MB * 1024 * 1024}
+    o = {"quiet": True, "noplaylist": True, "max_filesize": MAX_MB * 1024 * 1024,
+         # máy chủ đám mây hay bị YouTube đòi đăng nhập: thử lần lượt các client ít bị chặn hơn
+         "extractor_args": {"youtube": {"player_client": os.getenv("YT_CLIENTS", "tv_simply,web_safari,mweb,android_vr,default").split(",")}}}
     if COOKIES and os.path.exists(COOKIES): o["cookiefile"] = COOKIES
     return o
 
